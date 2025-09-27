@@ -1,0 +1,49 @@
+/**
+ * Thermal Control Panel Layout CSS
+ * Layout for temperature gauges in single row
+ */
+
+.thermal-control-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+}
+
+.thermal-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    height: 100%;
+}
+
+.thermal-gauges {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+}
+
+.fan-controls {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    justify-content: space-around;
+    padding: 8px;
+    font-size: 12px;
+    color: var(--gauge-text-color);
+    font-family: 'Orbitron', monospace;
+    text-shadow: 0 0 2px currentColor;
+}
+
+.fan-speed,
+.pump-speed,
+.case-fans {
+    padding: 4px 8px;
+    background: rgba(0, 20, 0, 0.3);
+    border: 1px solid rgba(0, 255, 65, 0.3);
+    border-radius: 4px;
+    text-align: center;
+}

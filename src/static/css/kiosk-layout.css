@@ -1,0 +1,278 @@
+/**
+ * Kiosk Layout CSS - 1980x1260 Fixed Layout
+ * Grid-based panel arrangement with isolated components
+ */
+
+/* Force full kiosk mode */
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  width: 1980px;
+  height: 1260px;
+  background: #001100;
+  font-family: 'Orbitron', monospace;
+}
+
+/* Main kiosk container */
+.kiosk-container {
+  width: 1980px;
+  height: 1260px;
+  display: grid;
+  grid-template-columns: 320px 320px 400px 400px 360px;
+  grid-template-rows: 180px 300px 390px 300px;
+  gap: 15px;
+  padding: 15px;
+  box-sizing: border-box;
+  background: #001100;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+/* Header spans full width */
+.header {
+  grid-column: 1 / 6;
+  grid-row: 1;
+  margin: 0;
+  padding: 15px;
+
+  /* Header container styling */
+  background: rgba(0, 20, 0, 0.8);
+  border: 2px solid rgba(0, 255, 65, 0.6);
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0, 255, 65, 0.3);
+
+  /* Layout */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* Vault-Tec header container - stack vertically like reference */
+.vaulttec-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Logo styling - handled by header.css */
+
+/* Main title - VAULT-TEC style - handled by header.css */
+
+/* Subtitle - smaller, green */
+.kiosk-container .header .subtitle {
+  font-size: 10px;
+  margin: 4px 0 0 0;
+  text-shadow: 0 0 2px #00ff41;
+  color: #00ff41;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* System Status Panel - Left Column */
+.system-status-panel {
+  grid-column: 1;
+  grid-row: 2 / 5;
+  margin: 0;
+  padding: 12px;
+
+  /* Panel frame styling */
+  background: var(--bg-panel);
+  border: 2px solid var(--border-primary);
+  border-radius: 8px;
+  box-shadow: var(--glow-primary);
+
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.system-status-panel .panel-title {
+  font-size: 16px;
+  margin-bottom: 8px;
+  color: #ffd700;
+  font-weight: var(--font-weight-bold);
+  text-align: center;
+  text-shadow: 0 0 4px #ffd700, 0 0 8px #ffd700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.system-status-panel .time-display {
+  font-size: 24px;
+  margin-bottom: 12px;
+  text-align: center;
+  color: var(--vault-amber);
+  font-weight: 700;
+  text-shadow: 0 0 3px var(--vault-amber);
+}
+
+/* Status Section Layout */
+.system-status-panel .status-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.system-status-panel .status-section:not(:first-child) {
+  margin-top: 25px;
+}
+
+.system-status-panel .status-section-title {
+  font-size: 12px;
+  color: #ffd700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+  text-align: center;
+  font-weight: 700;
+  text-shadow: 0 0 3px #ffd700;
+}
+
+/* Core Status Grid - 2x2 with fixed aspect ratio */
+.system-status-panel .core-status-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 98px); /* Fixed width columns for indicators (1.4:1 ratio) */
+  grid-template-rows: repeat(2, 70px);   /* Fixed height rows for indicators */
+  gap: 12px;
+  justify-content: center; /* Center the grid horizontally */
+  align-content: center;   /* Center the grid vertically */
+  padding: 10px 0;        /* Add some vertical padding */
+}
+
+/* System Info Grid - Single column only */
+.system-status-panel .system-info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+/* Storage Network Grid - 2 columns */
+.system-status-panel .storage-network-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+/* Live Metrics Grid - 2 columns */
+.system-status-panel .live-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+/* Memory Panel - Top Center */
+.memory-panel {
+  grid-column: 2 / 4;
+  grid-row: 3;
+  margin: 0;
+  padding: 12px;
+
+  background: var(--bg-panel);
+  border: 2px solid var(--border-primary);
+  border-radius: 8px;
+  box-shadow: var(--glow-primary);
+}
+
+.memory-panel .panel-title {
+  font-size: 16px;
+  margin-bottom: 12px;
+  color: #ffd700;
+  font-weight: var(--font-weight-bold);
+  text-align: center;
+  text-shadow: 0 0 4px #ffd700, 0 0 8px #ffd700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* GPU Panel - Top Center-Right */
+.gpu-panel {
+  grid-column: 2 / 4;
+  grid-row: 2;
+  margin: 0;
+  padding: 12px;
+
+  background: var(--bg-panel);
+  border: 2px solid var(--border-primary);
+  border-radius: 8px;
+  box-shadow: var(--glow-primary);
+}
+
+.gpu-panel .panel-title {
+  font-size: 16px;
+  margin-bottom: 12px;
+  color: #ffd700;
+  font-weight: var(--font-weight-bold);
+  text-align: center;
+  text-shadow: 0 0 4px #ffd700, 0 0 8px #ffd700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* CPU Panel - Far Right */
+.cpu-panel {
+  grid-column: 4 / 6;
+  grid-row: 2 / 5;
+  margin: 0;
+  padding: 12px;
+
+  background: var(--bg-panel);
+  border: 2px solid var(--border-primary);
+  border-radius: 8px;
+  box-shadow: var(--glow-primary);
+}
+
+.cpu-panel .panel-title {
+  font-size: 16px;
+  margin-bottom: 12px;
+  color: #ffd700;
+  font-weight: var(--font-weight-bold);
+  text-align: center;
+  text-shadow: 0 0 4px #ffd700, 0 0 8px #ffd700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Thermal Control Panel - Bottom Center */
+.thermal-control-panel {
+  grid-column: 2 / 4;
+  grid-row: 4;
+  margin: 0;
+  padding: 12px;
+
+  background: var(--bg-panel);
+  border: 2px solid var(--border-primary);
+  border-radius: 8px;
+  box-shadow: var(--glow-primary);
+}
+
+.thermal-control-panel .panel-title {
+  font-size: 16px;
+  margin-bottom: 12px;
+  color: #ffd700;
+  font-weight: var(--font-weight-bold);
+  text-align: center;
+  text-shadow: 0 0 4px #ffd700, 0 0 8px #ffd700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+
+/* Hide scrollbars */
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}

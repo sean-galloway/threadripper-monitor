@@ -1,0 +1,125 @@
+/**
+ * Temperature Gauge - Isolated Component
+ * All sizing and styling controlled here - no external dependencies
+ */
+
+/* Temperature Gauge Container */
+.temp-gauge-container {
+  /* Container dimensions - 30% narrower than dial gauges */
+  width: 140px;
+  min-height: 200px;
+
+  /* Container styling */
+  background: rgba(0, 20, 0, 0.8);
+  border: 2px solid rgba(0, 255, 65, 0.6);
+  border-radius: 8px;
+  padding: 12px;
+
+  /* Layout */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+
+  /* Visual effects */
+  box-shadow: 0 0 15px rgba(0, 255, 65, 0.2);
+  transition: 0.3s ease;
+
+  /* Position - align with dial gauges */
+  margin: 20px auto 0 auto;
+  position: relative;
+}
+
+.temp-gauge-container:hover {
+  border-color: #00ff41;
+  box-shadow: 0 0 20px rgba(0, 255, 65, 0.4);
+}
+
+/* Temperature Gauge Title */
+.temp-gauge-container .gauge-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #00ff41;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  text-shadow: 0 0 4px currentColor;
+  font-family: 'Orbitron', monospace;
+}
+
+/* Temperature Gauge Mount Area */
+.temp-gauge-container .temp-gauge-mount {
+  /* Mount area dimensions - wider to accommodate tick numbers */
+  width: 65px;
+  height: 110px;
+
+  /* Positioning - center vertically to align with dial gauges */
+  margin: 10px auto;
+  position: relative;
+
+  /* Flex layout for centering */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Temperature Gauge Reading Display */
+.temp-gauge-container .gauge-reading {
+  /* Reading display dimensions - fit within 140px container with same spacing as dial gauges */
+  width: 100px;
+  height: 28px;
+
+  /* Typography */
+  font-size: 16px;
+  font-weight: 700;
+  color: #00ff41;
+  font-family: 'Orbitron', monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.5px;
+
+  /* Layout - ensure it stays within panel */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 2px auto 5px auto;
+
+  /* Visual styling */
+  background: linear-gradient(145deg,
+    rgba(0, 0, 0, 0.6) 0%,
+    rgba(0, 20, 0, 0.4) 50%,
+    rgba(0, 0, 0, 0.7) 100%);
+  border-radius: 6px;
+  border: 1px solid rgba(0, 255, 65, 0.4);
+  box-shadow:
+    inset 0 0 10px rgba(0, 255, 65, 0.1),
+    0 0 8px rgba(0, 255, 65, 0.2);
+  text-shadow:
+    0 0 6px currentColor,
+    0 0 10px rgba(0, 255, 65, 0.5);
+}
+
+/* Terminal edge highlights */
+.temp-gauge-container::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  border: 1px solid rgba(0, 255, 65, 0.2);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+/* State-based color overrides */
+.temp-gauge-container.normal .gauge-reading {
+  color: #00ff41;
+}
+
+.temp-gauge-container.warning .gauge-reading {
+  color: #ff9900;
+}
+
+.temp-gauge-container.danger .gauge-reading {
+  color: #ff4444;
+}

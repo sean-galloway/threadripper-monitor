@@ -1,0 +1,26 @@
+/**
+ * Memory Panel Layout CSS
+ * Single memory usage history display
+ */
+
+.memory-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+}
+
+.memory-layout {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    font-family: 'Orbitron', monospace;
+}
+
+/* Memory Mountain Chart Container Integration */
+.memory-layout .mountain-chart-container {
+    margin: 0;
+    padding: 12px;
+    flex: 1;
+    min-height: 180px;
+}

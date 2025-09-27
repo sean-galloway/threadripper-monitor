@@ -1,0 +1,46 @@
+/**
+ * GPU Panel Layout CSS
+ * Specific layout for GPU gauges
+ */
+
+.gpu-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+}
+
+.gpu-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    height: 100%;
+}
+
+.gpu-gauges-row {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+}
+
+.gpu-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--gauge-text-color);
+    font-family: 'Orbitron', monospace;
+    text-shadow: 0 0 2px currentColor;
+}
+
+.gpu-memory,
+.gpu-power {
+    padding: 4px 8px;
+    background: rgba(0, 20, 0, 0.3);
+    border: 1px solid rgba(0, 255, 65, 0.3);
+    border-radius: 4px;
+}

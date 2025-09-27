@@ -1,0 +1,670 @@
+/**
+* COMPREHENSIVE GAUGE FIXES - ALL ISSUES RESOLVED
+* Fixes: frame size, reading spacing, tick positions, GPU temp gauge, digital values
+*/
+
+/* =====================================================
+CSS VARIABLES - Updated for better proportions
+===================================================== */
+:root {
+    /* GAUGE COLORS - Standardized for all gauges */
+    --gauge-primary-color: #00ff41;
+    --gauge-warning-color: #ffaa00;
+    --gauge-danger-color: #ff4444;
+    --gauge-text-color: rgba(0, 255, 65, 0.9);
+    --gauge-mark-color: rgba(0, 255, 65, 0.6);
+    --gauge-needle-center: rgba(0, 0, 0, 0.8);
+    --gauge-bg-color: rgba(0, 20, 0, 0.7);
+    --gauge-border-color: rgba(0, 255, 65, 0.6);
+
+    /* GAUGE TYPOGRAPHY */
+    --gauge-font: 'Orbitron', monospace;
+    --gauge-title-weight: bold;
+    --gauge-reading-weight: bold;
+
+    /* GAUGE EFFECTS */
+    --gauge-glow: 0 0 12px rgba(0, 255, 65, 0.3);
+    --gauge-hover-glow: 0 0 18px rgba(0, 255, 65, 0.5);
+    --gauge-text-shadow: 0 0 3px currentColor;
+
+    /* ROUND GAUGE SIZES - LARGER AND MORE SQUARE */
+    --gauge-small-width: 140px;     /* Increased from 130px */
+    --gauge-small-height: 140px;    /* Made more square */
+    --gauge-compact-width: 154px;      /* Keep original width = Small * 1.1 = 154px */
+    --gauge-compact-height: 174px;     /* Make TALLER by 20px = 154px + 20px */
+    --gauge-medium-width: 170px;    /* Increased from 156px */
+    --gauge-medium-height: 170px;   /* Made more square */
+    --gauge-large-width: 200px;     /* Increased from 182px */
+    --gauge-large-height: 200px;    /* Made more square */
+
+    /* TEMPERATURE GAUGE SIZES - THERMAL CONTROL (THIN) */
+    --temp-gauge-small-width: 100px;   /* Keep original width */
+    --temp-gauge-small-height: 159px;  /* Make TALLER by 14px = 145px + 14px */
+    --temp-gauge-compact-width: 110px; /* Small * 1.1 = 100 * 1.1 = 110px */
+    --temp-gauge-compact-height: 143px; /* Small * 1.1 = 130 * 1.1 = 143px */
+    --temp-gauge-tiny-width: 85px;     /* 15% smaller than small for single row */
+    --temp-gauge-tiny-height: 111px;   /* 15% smaller than small */
+    --temp-gauge-medium-width: 120px;  /* Thin for thermal control */
+    --temp-gauge-medium-height: 150px; /* Rectangular */
+    --temp-gauge-large-width: 140px;   /* Thin for thermal control */
+    --temp-gauge-large-height: 170px;  /* Rectangular */
+
+    /* GPU TEMPERATURE GAUGE SIZES - LARGER AND MORE SQUARE */
+    --gpu-temp-gauge-width: 140px;     /* Square like round gauges */
+    --gpu-temp-gauge-height: 140px;    /* Square like round gauges */
+
+    /* FONT SIZES - Larger for bigger gauges */
+    --gauge-small-title: 9px;
+    --gauge-small-reading: 11px;
+    --gauge-medium-title: 10px;
+    --gauge-medium-reading: 13px;
+    --gauge-large-title: 12px;
+    --gauge-large-reading: 15px;
+}
+
+/* =====================================================
+BASE GAUGE STYLING - Applied to ALL gauges
+===================================================== */
+.standard-round-gauge,
+.standard-temp-gauge,
+.retro-round-gauge,
+.retro-temp-gauge {
+    /* ENHANCED BASE STYLING */
+    background: var(--gauge-bg-color) !important;
+    border: 2px solid var(--gauge-border-color) !important;
+    border-radius: 6px !important;
+    padding: 8px !important; /* Reduced to create balanced spacing */
+    box-shadow: var(--gauge-glow) !important;
+    font-family: var(--gauge-font) !important;
+    color: var(--gauge-primary-color) !important;
+
+    /* LAYOUT */
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    position: relative !important;
+
+    /* CONTAINMENT */
+    overflow: hidden !important;
+
+    /* TRANSITIONS */
+    transition: all 0.3s ease !important;
+}
+
+/* =====================================================
+SIZE VARIANTS - DIFFERENT SIZING FOR DIFFERENT CONTEXTS
+===================================================== */
+
+/* ROUND GAUGE SIZES - LARGER AND MORE SQUARE */
+.standard-round-gauge--small,
+.retro-round-gauge--small {
+    width: var(--gauge-small-width) !important;
+    height: var(--gauge-small-height) !important;
+}
+
+.standard-round-gauge--compact,
+.retro-round-gauge--compact {
+    width: var(--gauge-compact-width) !important;
+    height: var(--gauge-compact-height) !important;
+}
+
+.standard-round-gauge--medium,
+.retro-round-gauge--medium {
+    width: var(--gauge-medium-width) !important;
+    height: var(--gauge-medium-height) !important;
+}
+
+.standard-round-gauge--large,
+.retro-round-gauge--large {
+    width: var(--gauge-large-width) !important;
+    height: var(--gauge-large-height) !important;
+}
+
+/* TEMPERATURE GAUGE SIZES - THERMAL CONTROL (THIN) */
+.standard-temp-gauge--small,
+.retro-temp-gauge--small {
+    width: var(--temp-gauge-small-width) !important;
+    height: var(--temp-gauge-small-height) !important;
+}
+
+.standard-temp-gauge--compact,
+.retro-temp-gauge--compact {
+    width: var(--temp-gauge-compact-width) !important;
+    height: var(--temp-gauge-compact-height) !important;
+}
+
+.standard-temp-gauge--tiny,
+.retro-temp-gauge--tiny {
+    width: var(--temp-gauge-tiny-width) !important;
+    height: var(--temp-gauge-tiny-height) !important;
+}
+
+.standard-temp-gauge--medium,
+.retro-temp-gauge--medium {
+    width: var(--temp-gauge-medium-width) !important;
+    height: var(--temp-gauge-medium-height) !important;
+}
+
+.standard-temp-gauge--large,
+.retro-temp-gauge--large {
+    width: var(--temp-gauge-large-width) !important;
+    height: var(--temp-gauge-large-height) !important;
+}
+
+/* GPU TEMPERATURE GAUGE - SPECIAL LARGER SIZE */
+.gpu-panel .standard-temp-gauge,
+.gpu-panel .retro-temp-gauge {
+    width: var(--gpu-temp-gauge-width) !important;
+    height: var(--gpu-temp-gauge-height) !important;
+}
+
+/* =====================================================
+HEADER STYLING
+===================================================== */
+.gauge-header,
+.temp-gauge-header {
+    width: 100% !important;
+    text-align: center !important;
+    margin-bottom: 8px !important; /* Slightly more space */
+    flex-shrink: 0 !important;
+}
+
+.gauge-title,
+.temp-gauge-title {
+    font-weight: var(--gauge-title-weight) !important;
+    text-transform: uppercase !important;
+    text-shadow: var(--gauge-text-shadow) !important;
+    letter-spacing: 1.2px !important;
+    margin-top: 2px !important;    /* Minimal space from top frame */
+    margin-bottom: 6px !important; /* Space to gauge */
+    color: var(--gauge-primary-color) !important;
+}
+
+/* Size-specific title fonts */
+.standard-round-gauge--small .gauge-title,
+.standard-temp-gauge--small .temp-gauge-title,
+.retro-round-gauge--small .gauge-title,
+.retro-temp-gauge--small .temp-gauge-title {
+    font-size: var(--gauge-small-title) !important;
+}
+
+.standard-temp-gauge--small .temp-gauge-title,
+.retro-temp-gauge--small .temp-gauge-title {
+    font-size: var(--gauge-small-title) !important;  /* Back to original */
+}
+
+.standard-temp-gauge--compact .temp-gauge-title,
+.retro-temp-gauge--compact .temp-gauge-title {
+    font-size: 13.2px !important;  /* Small * 1.1 = 12px * 1.1 = 13.2px */
+}
+
+.standard-round-gauge--medium .gauge-title,
+.standard-temp-gauge--medium .temp-gauge-title,
+.retro-round-gauge--medium .gauge-title,
+.retro-temp-gauge--medium .temp-gauge-title {
+    font-size: var(--gauge-medium-title) !important;
+}
+
+.standard-round-gauge--large .gauge-title,
+.standard-temp-gauge--large .temp-gauge-title,
+.retro-round-gauge--large .gauge-title,
+.retro-temp-gauge--large .temp-gauge-title {
+    font-size: var(--gauge-large-title) !important;
+}
+
+/* =====================================================
+BODY STYLING
+===================================================== */
+.gauge-body,
+.temp-gauge-body {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    flex: 1 !important;
+    width: 100% !important;
+    position: relative !important; /* CRITICAL for absolute positioning */
+
+    /* ENSURE SPACE FOR ABSOLUTE POSITIONED READING */
+    padding-bottom: 24px !important;
+}
+
+/* =====================================================
+READING TEXT - IMPROVED SPACING
+===================================================== */
+.gauge-reading,
+.temp-reading {
+    font-weight: var(--gauge-reading-weight) !important;
+    text-shadow: var(--gauge-text-shadow) !important;
+    color: var(--gauge-primary-color) !important;
+    font-family: var(--gauge-font) !important;
+
+    /* CRITICAL: FORCE INSIDE FRAME */
+    position: absolute !important;
+    bottom: 4px !important;           /* Moved closer to bottom for balanced spacing */
+    left: 50% !important;             /* Center horizontally */
+    transform: translateX(-50%) !important; /* Perfect centering */
+
+    text-align: center !important;
+    width: auto !important;
+    max-width: calc(100% - 24px) !important; /* Stay within padding */
+
+    /* CONTAINMENT - NO OVERFLOW */
+    overflow: hidden !important;
+    white-space: nowrap !important;
+
+    /* FRAME FOR DESIGN CONSISTENCY WITH ROUND GAUGES */
+    margin: 0 !important;
+    padding: 4px 8px !important;
+    background: rgba(0, 0, 0, 0.7) !important;
+    border: 1px solid rgba(0, 255, 65, 0.4) !important;
+    border-radius: 4px !important;
+    box-shadow: 0 0 3px rgba(0, 255, 65, 0.2) !important;
+
+    /* Z-INDEX TO STAY ON TOP */
+    z-index: 10 !important;
+}
+
+/* Temperature gauge specific positioning - move down further since they're 14px taller */
+.retro-temp-gauge--small .temp-reading,
+.standard-temp-gauge--small .temp-reading {
+    bottom: 4px !important; /* Balanced positioning with reduced container padding */
+}
+
+/* SIZE-SPECIFIC READING FONTS - MAKE THEM SMALLER TO FIT */
+.standard-round-gauge--small .gauge-reading,
+.standard-temp-gauge--small .temp-reading,
+.retro-round-gauge--small .gauge-reading,
+.retro-temp-gauge--small .temp-reading {
+    font-size: 10px !important; /* Smaller to fit inside */
+}
+
+.standard-temp-gauge--small .temp-reading,
+.retro-temp-gauge--small .temp-reading {
+    font-size: 10px !important; /* Back to original size */
+}
+
+.standard-temp-gauge--compact .temp-reading,
+.retro-temp-gauge--compact .temp-reading {
+    font-size: 11px !important; /* Small * 1.1 = 10px * 1.1 = 11px */
+}
+
+.standard-round-gauge--medium .gauge-reading,
+.standard-temp-gauge--medium .temp-reading,
+.retro-round-gauge--medium .gauge-reading,
+.retro-temp-gauge--medium .temp-reading {
+    font-size: 11px !important; /* Smaller to fit inside */
+}
+
+.standard-round-gauge--large .gauge-reading,
+.standard-temp-gauge--large .temp-reading,
+.retro-round-gauge--large .gauge-reading,
+.retro-temp-gauge--large .temp-reading {
+    font-size: 12px !important; /* Smaller to fit inside */
+}
+
+/* =====================================================
+ROUND GAUGE SPECIFIC STYLING
+===================================================== */
+.gauge-display {
+    margin-top: 2px !important;    /* Minimal top space */
+    margin-bottom: 8px !important; /* More space above reading */
+    flex-shrink: 0 !important;
+}
+
+/* Size-specific gauge displays - ADJUSTED FOR LARGER FRAMES */
+.retro-round-gauge--small .gauge-display,
+.standard-round-gauge--small .gauge-display {
+    width: 108px !important;   /* Proportional to larger frame */
+    height: 70px !important;
+}
+
+.retro-round-gauge--compact .gauge-display,
+.standard-round-gauge--compact .gauge-display {
+    width: 119px !important;   /* Keep original width = Small * 1.1 = 119px */
+    height: 77px !important;   /* Keep original height = Small * 1.1 = 77px */
+}
+
+/* Compact gauge font and element scaling (10% larger than small) */
+.retro-round-gauge--compact .gauge-title,
+.standard-round-gauge--compact .gauge-title {
+    font-size: 13.2px !important;  /* Small * 1.1 = 12px * 1.1 = 13.2px */
+}
+
+.retro-round-gauge--compact .gauge-reading,
+.standard-round-gauge--compact .gauge-reading {
+    font-size: 15.4px !important;  /* Small * 1.1 = 14px * 1.1 = 15.4px */
+}
+
+.retro-round-gauge--compact .gauge-svg text {
+    font-size: 13.2px !important;  /* Small * 1.1 = 12px * 1.1 = 13.2px */
+}
+
+.retro-round-gauge--medium .gauge-display,
+.standard-round-gauge--medium .gauge-display {
+    width: 130px !important;   /* Proportional to larger frame */
+    height: 80px !important;
+}
+
+.retro-round-gauge--large .gauge-display,
+.standard-round-gauge--large .gauge-display {
+    width: 160px !important;   /* Proportional to larger frame */
+    height: 100px !important;
+}
+
+.gauge-svg {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.gauge-bg-arc {
+    fill: none !important;
+    stroke: rgba(0, 255, 65, 0.2) !important;
+    stroke-width: 8 !important;
+}
+
+.gauge-marks line {
+    stroke: var(--gauge-mark-color) !important;
+    stroke-width: 2 !important;
+}
+
+.gauge-marks text {
+    fill: var(--gauge-text-color) !important;
+    font-size: 18px !important;
+    font-family: var(--gauge-font) !important;
+}
+
+.gauge-needle {
+    transform-origin: 120px 120px !important;
+    transition: transform 800ms ease !important;
+}
+
+.gauge-needle line {
+    stroke: var(--gauge-primary-color) !important;
+    stroke-width: 3 !important;
+    stroke-linecap: round !important;
+}
+
+.gauge-needle circle {
+    fill: var(--gauge-primary-color) !important;
+    stroke: var(--gauge-needle-center) !important;
+    stroke-width: 2 !important;
+}
+
+/* =====================================================
+TEMPERATURE GAUGE SPECIFIC STYLING
+===================================================== */
+.temp-display {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 12px !important; /* More space */
+    margin-top: 2px !important;    /* Minimal space from title */
+    margin-bottom: 10px !important; /* More space above value */
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+}
+
+.temp-scale {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    font-size: 8px !important;
+    opacity: 0.9 !important;
+}
+
+/* Size-specific temp scales - ADJUSTED FOR DIFFERENT CONTEXTS */
+/* Thermal control gauges (thin) */
+.retro-temp-gauge--small .temp-scale,
+.standard-temp-gauge--small .temp-scale {
+    height: 84px !important;  /* Grown by 14px = 70px + 14px */
+}
+
+.retro-temp-gauge--compact .temp-scale,
+.standard-temp-gauge--compact .temp-scale {
+    height: 77px !important;  /* Small * 1.1 = 70px * 1.1 = 77px */
+}
+
+.retro-temp-gauge--medium .temp-scale,
+.standard-temp-gauge--medium .temp-scale {
+    height: 85px !important;
+}
+
+.retro-temp-gauge--large .temp-scale,
+.standard-temp-gauge--large .temp-scale {
+    height: 105px !important;
+}
+
+/* GPU temp gauge (larger) */
+.gpu-panel .temp-scale {
+    height: 85px !important;
+}
+
+.temp-mark {
+    text-align: right !important;
+    color: var(--gauge-text-color) !important;
+    text-shadow: 0 0 2px var(--gauge-primary-color) !important;
+    width: 26px !important;
+    font-family: var(--gauge-font) !important;
+    font-weight: 500 !important;
+    font-size: var(--gauge-tiny-title) !important; /* Base size for temp marks */
+}
+
+/* Size-specific temp mark scaling */
+.retro-temp-gauge--compact .temp-mark,
+.standard-temp-gauge--compact .temp-mark {
+    font-size: 10.67px !important; /* Small * 1.1 = 9.7px * 1.1 = 10.67px */
+}
+
+.thermometer-container {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: flex-end !important;
+}
+
+/* Size-specific thermometer tubes */
+/* Thermal control gauges (thin) */
+.retro-temp-gauge--small .thermometer-tube,
+.standard-temp-gauge--small .thermometer-tube {
+    width: 18px !important;  /* Keep original width */
+    height: 84px !important; /* Make TALLER by 14px = 70px + 14px */
+}
+
+.retro-temp-gauge--compact .thermometer-tube,
+.standard-temp-gauge--compact .thermometer-tube {
+    width: 20px !important;  /* Small * 1.1 = 18px * 1.1 = 19.8px ≈ 20px */
+    height: 77px !important; /* Small * 1.1 = 70px * 1.1 = 77px */
+}
+
+.retro-temp-gauge--medium .thermometer-tube,
+.standard-temp-gauge--medium .thermometer-tube {
+    width: 20px !important;
+    height: 85px !important;
+}
+
+.retro-temp-gauge--large .thermometer-tube,
+.standard-temp-gauge--large .thermometer-tube {
+    width: 24px !important;
+    height: 105px !important;
+}
+
+/* GPU temp gauge (larger tube) */
+.gpu-panel .thermometer-tube {
+    width: 24px !important;
+    height: 85px !important;
+}
+
+.thermometer-tube {
+    background: rgba(0, 0, 0, 0.7) !important;
+    border: 2px solid var(--gauge-primary-color) !important;
+    border-radius: 12px !important;
+    position: relative !important;
+    overflow: hidden !important;
+    box-shadow: inset 0 0 10px rgba(0, 255, 65, 0.25) !important;
+}
+
+.temp-fill {
+    position: absolute !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    background: linear-gradient(0deg,
+        var(--gauge-primary-color) 0%,
+        var(--gauge-primary-color) 100%
+    ) !important;
+    transition: height 800ms ease !important;
+    border-radius: 0 0 8px 8px !important;
+}
+
+/* Size-specific temp bulbs */
+.retro-temp-gauge--small .temp-bulb,
+.standard-temp-gauge--small .temp-bulb {
+    width: 14px !important;  /* Keep original size */
+    height: 14px !important; /* Keep original size */
+}
+
+.retro-temp-gauge--compact .temp-bulb,
+.standard-temp-gauge--compact .temp-bulb {
+    width: 15px !important;  /* Small * 1.1 = 14px * 1.1 = 15.4px ≈ 15px */
+    height: 15px !important; /* Small * 1.1 = 14px * 1.1 = 15.4px ≈ 15px */
+}
+
+.retro-temp-gauge--medium .temp-bulb,
+.standard-temp-gauge--medium .temp-bulb {
+    width: 16px !important;
+    height: 16px !important;
+}
+
+.retro-temp-gauge--large .temp-bulb,
+.standard-temp-gauge--large .temp-bulb {
+    width: 20px !important;
+    height: 20px !important;
+}
+
+/* GPU temp bulb (larger) */
+.gpu-panel .temp-bulb {
+    width: 18px !important;
+    height: 18px !important;
+}
+
+.temp-bulb {
+    position: absolute !important;
+    bottom: -4px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    background: var(--gauge-primary-color) !important;
+    border-radius: 50% !important;
+    box-shadow: 0 0 8px var(--gauge-primary-color) !important;
+}
+
+/* =====================================================
+THRESHOLD COLORS - Standardized for ALL gauges
+===================================================== */
+
+/* NORMAL STATE */
+.gauge-normal .gauge-reading,
+.gauge-normal .temp-reading,
+.gauge-normal .gauge-title,
+.gauge-normal .temp-gauge-title {
+    color: var(--gauge-primary-color) !important;
+    text-shadow: 0 0 3px var(--gauge-primary-color) !important;
+}
+
+/* WARNING STATE */
+.gauge-warning,
+.standard-round-gauge.gauge-warning,
+.standard-temp-gauge.gauge-warning,
+.retro-round-gauge.gauge-warning,
+.retro-temp-gauge.gauge-warning {
+    border-color: var(--gauge-warning-color) !important;
+}
+
+.gauge-warning .gauge-reading,
+.gauge-warning .temp-reading,
+.gauge-warning .gauge-title,
+.gauge-warning .temp-gauge-title {
+    color: var(--gauge-warning-color) !important;
+    text-shadow: 0 0 3px var(--gauge-warning-color) !important;
+}
+
+.gauge-warning .gauge-needle line {
+    stroke: var(--gauge-warning-color) !important;
+}
+
+.gauge-warning .gauge-needle circle {
+    fill: var(--gauge-warning-color) !important;
+}
+
+.gauge-warning .temp-fill {
+    background: linear-gradient(0deg,
+        var(--gauge-primary-color) 0%,
+        var(--gauge-warning-color) 100%
+    ) !important;
+}
+
+/* DANGER STATE */
+.gauge-danger,
+.standard-round-gauge.gauge-danger,
+.standard-temp-gauge.gauge-danger,
+.retro-round-gauge.gauge-danger,
+.retro-temp-gauge.gauge-danger {
+    border-color: var(--gauge-danger-color) !important;
+    animation: gauge-danger-pulse 1.5s ease-in-out infinite !important;
+}
+
+.gauge-danger .gauge-reading,
+.gauge-danger .temp-reading,
+.gauge-danger .gauge-title,
+.gauge-danger .temp-gauge-title {
+    color: var(--gauge-danger-color) !important;
+    text-shadow: 0 0 3px var(--gauge-danger-color) !important;
+}
+
+.gauge-danger .gauge-needle line {
+    stroke: var(--gauge-danger-color) !important;
+}
+
+.gauge-danger .gauge-needle circle {
+    fill: var(--gauge-danger-color) !important;
+}
+
+/* Smooth needle animation for SVG transform updates */
+.gauge-needle-animated {
+    transition: all 800ms ease !important;
+}
+
+.gauge-danger .temp-fill {
+    background: linear-gradient(0deg,
+        var(--gauge-primary-color) 0%,
+        var(--gauge-warning-color) 60%,
+        var(--gauge-danger-color) 100%
+    ) !important;
+}
+
+/* =====================================================
+ANIMATIONS
+===================================================== */
+@keyframes gauge-danger-pulse {
+    0%, 100% {
+        box-shadow: var(--gauge-glow), 0 0 15px var(--gauge-danger-color);
+    }
+    50% {
+        box-shadow: var(--gauge-glow), 0 0 25px var(--gauge-danger-color);
+    }
+}
+
+/* =====================================================
+HOVER EFFECTS
+===================================================== */
+.standard-round-gauge:hover,
+.standard-temp-gauge:hover,
+.retro-round-gauge:hover,
+.retro-temp-gauge:hover {
+    box-shadow: var(--gauge-hover-glow) !important;
+    transform: scale(1.02) !important;
+}
+
+.standard-round-gauge:hover .gauge-title,
+.standard-temp-gauge:hover .temp-gauge-title,
+.retro-round-gauge:hover .gauge-title,
+.retro-temp-gauge:hover .temp-gauge-title {
+    text-shadow: 0 0 8px currentColor !important;
+}

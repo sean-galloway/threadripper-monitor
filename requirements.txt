@@ -1,0 +1,21 @@
+# Core dependencies
+psutil>=5.9.0
+GPUtil>=1.4.0
+python-dotenv>=1.0.0
+
+# Web server options
+tornado>=6.2.0
+
+# Development tools (optional)
+pytest>=7.0.0
+pytest-cov>=4.0.0
+black>=22.0.0
+isort>=5.10.0
+pylint>=2.15.0
+
+# Enhanced GPU monitoring (optional)
+py3nvml>=0.2.7
+
+# Configuration parsing (optional)
+pyyaml>=6.0
+

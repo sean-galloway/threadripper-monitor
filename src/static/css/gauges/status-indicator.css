@@ -1,0 +1,115 @@
+/**
+ * Status Indicator Component CSS
+ * Isolated component for pulsating status LEDs (CPU, GPU, Memory, Network)
+ * Single source of truth for dimensions and styling
+ */
+
+/* Status Indicator Container - matches dial gauge proportions */
+.status-indicator {
+  /* Match dial gauge aspect ratio - wider than tall (1.4:1 ratio) */
+  height: 70px !important;
+  width: 98px !important; /* 70px * 1.4 = 98px */
+  min-height: 70px !important;
+  max-height: 70px !important;
+  min-width: 98px !important;
+  max-width: 98px !important;
+  padding: 12px 8px !important; /* More vertical padding */
+  background: rgba(0, 0, 0, 0.4) !important;
+  border: 2px solid var(--border-secondary) !important;
+  border-radius: 8px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important; /* Space between LED and text */
+  align-items: center !important;
+  box-sizing: border-box !important;
+  position: relative !important;
+  transition: var(--transition-normal) !important;
+}
+
+.status-indicator:hover {
+  border-color: var(--border-primary);
+  box-shadow: 0 0 20px rgba(0, 255, 65, 0.4);
+  transform: translateY(-1px);
+}
+
+/* Status LED - pulsating circular indicator */
+.status-indicator .status-led {
+  width: 18px;
+  height: 18px;
+  margin: 0; /* Remove all margins - let flex handle spacing */
+  border-radius: 50%;
+  background: var(--vault-green);
+  box-shadow: 0 0 8px var(--vault-green);
+  position: relative;
+  flex-shrink: 0; /* Prevent LED from shrinking */
+}
+
+.status-indicator .status-led::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--vault-green);
+  opacity: 0.6;
+  animation: pulse 2s infinite;
+}
+
+/* Status Label - larger text positioned lower */
+.status-indicator .status-label {
+  font-size: 11px;  /* Increased from 9px */
+  text-align: center;
+  color: var(--vault-green);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-family: 'Orbitron', monospace;
+  margin: 0;  /* Let flexbox handle spacing with justify-content: space-between */
+  text-shadow: 0 0 3px var(--vault-green);
+}
+
+/* Status States */
+.status-indicator.warning .status-led {
+  background: var(--vault-amber);
+  box-shadow: 0 0 8px var(--vault-amber);
+}
+
+.status-indicator.warning .status-led::before {
+  border-color: var(--vault-amber);
+}
+
+.status-indicator.warning .status-label {
+  color: var(--vault-amber);
+  text-shadow: 0 0 8px var(--vault-amber);
+}
+
+.status-indicator.error .status-led {
+  background: var(--vault-red);
+  box-shadow: 0 0 8px var(--vault-red);
+}
+
+.status-indicator.error .status-led::before {
+  border-color: var(--vault-red);
+}
+
+.status-indicator.error .status-label {
+  color: var(--vault-red);
+  text-shadow: 0 0 8px var(--vault-red);
+}
+
+/* Pulse animation for LEDs */
+@keyframes pulse {
+  0% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+}
