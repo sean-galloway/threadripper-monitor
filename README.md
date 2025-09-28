@@ -2,7 +2,7 @@
 
 A **Vault-Tec inspired system monitoring dashboard** designed for AMD Threadripper workstations. Features real-time CPU performance monitoring with individual thread visualization, GPU metrics, thermal management, and memory usage tracking in a retro-futuristic terminal interface.
 
-![Vault-Tec Threadripper Monitor](docs/screenshot.png)
+![Vault-Tec Threadripper Monitor](docs/image0.jpeg)
 
 ## 🎯 Features
 
@@ -17,7 +17,7 @@ A **Vault-Tec inspired system monitoring dashboard** designed for AMD Threadripp
 - Retro-futuristic green terminal styling
 - Vault Boy mascot integration
 - Authentic Fallout-inspired UI elements
-- Fixed 1980x1260 kiosk layout optimized for dedicated displays
+- Fixed 1920x1200 kiosk layout optimized for dedicated displays
 
 ### 🔌 **Data Sources**
 - **WebSocket**: Real-time streaming metrics (preferred)
@@ -43,7 +43,7 @@ threadripper-beast-monitor/
 ## 🚀 Quick Start
 
 ### Prerequisites
-- **Python 3.8+**
+- **Python 3.8+** (tested up to Python 3.12)
 - **AMD Threadripper CPU** (tested on 24-core/48-thread systems)
 - **NVIDIA GPU** (optional, for GPU monitoring)
 - **Linux** (Ubuntu 20.04+ recommended)
@@ -62,6 +62,8 @@ threadripper-beast-monitor/
    source trpmonVenv/bin/activate
    pip install -r requirements.txt
    ```
+   
+   > **Note**: Python 3.12+ compatibility is ensured through automatic setuptools installation for GPUtil support.
 
 3. **Install system monitoring dependencies:**
    ```bash
@@ -87,7 +89,7 @@ Transform a Raspberry Pi into a dedicated monitoring kiosk display:
 
 ### Hardware Requirements
 - **Raspberry Pi 5** (8GB recommended, 4GB minimum)
-- **1920x1200+ display** (for optimal 1980x1260 layout)
+- **1920x1200+ display** (for optimal 1920x1200 layout)
 - **HDMI cable**
 - **16GB+ microSD card**
 - **Network connection** to your Threadripper system

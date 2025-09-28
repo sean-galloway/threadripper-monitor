@@ -1,104 +1,121 @@
 #!/bin/bash
-# Configure Raspberry Pi 5 Kiosk Mode for Threadripper Monitor
-# Run this after 01-setup-system.sh
-#
-# This script configures:
-# - Chromium kiosk startup script with optimized Pi 5 settings
-# - OpenBox autostart configuration
-# - Systemd service for automatic recovery if Chromium crashes
-#
-# No customization needed - all user settings are in 03-kiosk-config.sh
+# 02-configure-kiosk.sh - Complete Pi 5 Kiosk Setup Script
 
 set -e
 
-echo "🖥️ Configuring Raspberry Pi 5 kiosk mode..."
+echo "🖥️ Starting Raspberry Pi 5 Kiosk Configuration..."
+
+# Update system
+echo "📦 Updating system packages..."
+sudo apt update && sudo apt full-upgrade -y
+
+# Install required packages
+echo "📦 Installing required packages..."
+sudo apt install -y chromium-browser unclutter xdotool unclutter-xfixes curl ca-certificates
+
+# Configure automatic desktop login
+echo "🔧 Configuring auto-login..."
+sudo raspi-config nonint do_boot_behaviour B2  # Desktop GUI with autologin
+
+# Create kiosk user directories (THIS FIXES THE FILE CREATION ISSUE)
+echo "📁 Creating kiosk directories..."
+mkdir -p /home/seang/.config/systemd/user
+mkdir -p /home/seang/kiosk
 
 # Create the main kiosk startup script
 echo "📝 Creating kiosk startup script..."
-cat > /home/pi/kiosk/start-kiosk.sh << 'EOF'
+cat > /home/seang/kiosk/start-kiosk.sh << 'EOF'
 #!/bin/bash
-# Threadripper Beast Monitor Kiosk Startup Script
-# Optimized for Raspberry Pi 5
+# Pi 5 Kiosk Startup Script
 
-# Wait for network connectivity
-echo "⏳ Waiting for network..."
-for i in {1..30}; do
-    if ping -c 1 8.8.8.8 &> /dev/null; then
-        echo "✅ Network connected"
-        break
-    fi
-    sleep 1
-done
+# Wait for system to fully initialize
+sleep 10
 
-# Additional wait for system stability
-sleep 5
-
-# Set display configuration for Pi 5 (adjust for your monitor)
-echo "🖥️ Configuring display..."
-xset -dpms
-xset s off
+# Disable screen blanking and power management
 xset s noblank
+xset s off  
+xset -dpms
 
-# Hide cursor
-unclutter -idle 1 &
+# Hide mouse cursor after 1 second of inactivity
+unclutter -idle 1 -root &
 
-# Start Chromium in kiosk mode
-echo "🚀 Starting Threadripper Monitor..."
+# Fix Chromium crash recovery issue
+sed -i 's/"exited_cleanly":false/"exited_cleanly":true/' ~/.config/chromium/Default/Preferences 2>/dev/null || true
+sed -i 's/"exit_type":"Crashed"/"exit_type":"Normal"/' ~/.config/chromium/Default/Preferences 2>/dev/null || true
+
+# Launch Chromium in kiosk mode
 chromium-browser \
     --kiosk \
-    --no-first-run \
+    --incognito \
+    --noerrdialogs \
     --disable-infobars \
-    --disable-session-crashed-bubble \
     --disable-translate \
     --disable-features=TranslateUI \
-    --disable-ipc-flooding-protection \
-    --incognito \
-    --window-size=1920,1200 \
+    --no-first-run \
+    --fast \
+    --fast-start \
+    --disable-default-apps \
+    --disable-popup-blocking \
+    --disable-prompt-on-repost \
+    --no-message-box \
+    --disable-background-timer-throttling \
+    --disable-renderer-backgrounding \
+    --disable-backgrounding-occluded-windows \
+    --disable-background-networking \
+    --autoplay-policy=no-user-gesture-required \
     --start-fullscreen \
-    --enable-features=OverlayScrollbar \
-    --force-device-scale-factor=1 \
-    --disable-dev-shm-usage \
-    --no-sandbox \
-    "$THREADRIPPER_IP"
+    --start-maximized \
+    --force-device-scale-factor=1.0 \
+    --ozone-platform=x11 \
+    http://192.168.0.109:8080
+
 EOF
 
-chmod +x /home/pi/kiosk/start-kiosk.sh
+# Make startup script executable
+chmod +x /home/seang/kiosk/start-kiosk.sh
 
-# Create openbox autostart configuration
-echo "📝 Creating openbox autostart..."
-cat > /home/pi/.config/openbox/autostart << 'EOF'
-# Disable screen blanking and power management
-@xset -dpms &
-@xset s off &
-@xset s noblank &
-
-# Set background color to black
-@xsetroot -solid "#000000" &
-
-# Start the kiosk after a short delay
-@bash -c 'sleep 3 && /home/pi/kiosk/start-kiosk.sh' &
-EOF
-
-# Create systemd service for automatic recovery
-echo "📝 Creating recovery service..."
-sudo tee /etc/systemd/system/kiosk-monitor.service > /dev/null << 'EOF'
+# Create systemd service file
+echo "🔧 Creating systemd service..."
+sudo tee /etc/systemd/system/kiosk.service > /dev/null << 'EOF'
 [Unit]
-Description=Kiosk Monitor Watchdog
-After=graphical-session.target
+Description=Chromium Kiosk for Pi 5
+After=graphical.target display-manager.service
+Wants=graphical.target
 
 [Service]
 Type=simple
-User=pi
-ExecStart=/bin/bash -c 'while true; do sleep 30; if ! pgrep chromium > /dev/null; then echo "Chromium crashed, restarting..."; DISPLAY=:0 /home/pi/kiosk/start-kiosk.sh; fi; done'
+User=seang
+Group=seang
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=/home/seang/.Xauthority
+ExecStartPre=/bin/sleep 10
+ExecStart=/home/seang/kiosk/start-kiosk.sh
 Restart=always
 RestartSec=10
+KillMode=process
+TimeoutSec=30
 
 [Install]
-WantedBy=graphical-session.target
+WantedBy=graphical.target
 EOF
 
-# Enable the recovery service
-sudo systemctl enable kiosk-monitor.service
+# Enable the service
+echo "⚙️ Enabling kiosk service..."
+sudo systemctl daemon-reload
+sudo systemctl enable kiosk.service
 
-echo "✅ Kiosk configuration complete!"
-echo "📋 Next step: Edit and run 03-kiosk-config.sh with your Threadripper IP"
+# Disable unnecessary services for performance
+echo "🚀 Optimizing performance..."
+sudo systemctl disable apt-daily.timer 2>/dev/null || true
+sudo systemctl disable apt-daily-upgrade.timer 2>/dev/null || true
+sudo systemctl mask xscreensaver.service 2>/dev/null || true
+
+echo "✅ Kiosk configuration completed successfully!"
+echo ""
+echo "Next steps:"
+echo "1. Edit /home/seang/kiosk/start-kiosk.sh to change the target URL if needed"
+echo "2. Run 'sudo reboot' to test the kiosk mode"
+echo "3. The Pi will automatically boot to your monitoring dashboard"
+echo ""
+echo "To check status: sudo systemctl status kiosk.service"
+echo "To view logs: journalctl -u kiosk.service -f"

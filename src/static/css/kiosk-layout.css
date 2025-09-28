@@ -1,5 +1,5 @@
 /**
- * Kiosk Layout CSS - 1980x1260 Fixed Layout
+ * Kiosk Layout CSS - 1920x1200 Fixed Layout
  * Grid-based panel arrangement with isolated components
  */
 
@@ -20,7 +20,7 @@ html, body {
   height: 1260px;
   display: grid;
   grid-template-columns: 320px 320px 400px 400px 360px;
-  grid-template-rows: 180px 300px 390px 300px;
+  grid-template-rows: 165px 285px 375px 285px;
   gap: 15px;
   padding: 15px;
   box-sizing: border-box;
@@ -124,7 +124,7 @@ html, body {
 }
 
 .system-status-panel .status-section:not(:first-child) {
-  margin-top: 25px;
+  margin-top: 10px;
 }
 
 .system-status-panel .status-section-title {
@@ -275,4 +275,8 @@ html, body {
 
 *::-webkit-scrollbar {
   display: none;
+}
+
+.vaultboy-container {
+  transform: translateY(-35px);
 }
